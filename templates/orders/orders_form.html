@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}
+ซื้อบัตร
+{% endblock %}
+{% block contents %}
+<h1>ซื้อบัตรคอนเสิรต์</h1>
+    <form action="#" method="post">
+        {% csrf_token %}
+        <label for="event_id">Event ID:</label>
+        <select name="event_id">
+            {% for event in datas %}
+            <option value="{{ event.id }}">{{ event.title }} - {{ event.price }} บาท</option>
+            {% endfor %}
+        </select>
+
+        <label for="customer_email">Email</label>
+        <input type="email" name="customer_email">
+
+        <label for="quantity">จำนวน:</label>
+        <input type="number" name="quantity" id="quantity" min="1" value="1" required>
+
+        <button type="submit">ซื้อบัตร</button>
+    </form>
+{% endblock %}
